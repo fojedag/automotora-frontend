@@ -1,0 +1,3 @@
+const fmt = new Intl.NumberFormat('es-CL', { style: 'currency', currency: 'CLP', maximumFractionDigits: 0 });
+export const formatearPrecio = (v) => typeof v === 'number' && !Number.isNaN(v) ? fmt.format(v) : fmt.format(Number(String(v || 0).replace(/[^0-9.-]/g, '')) || 0);
+export const normalizarRutaImagen = (img) => !img ? '/img/image.png' : (img.startsWith('http') || img.startsWith('/') ? img : `/${img}`);
