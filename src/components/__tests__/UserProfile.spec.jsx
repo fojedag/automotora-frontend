@@ -55,7 +55,7 @@ describe('Componente: UserProfile', () => {
       render(<UserProfile />);
 
       expect(await screen.findByText(/Sin correo/i)).toBeInTheDocument();
-      expect(screen.getByText(/Usuario/i)).toBeInTheDocument();
+      expect(screen.getByText('Usuario', { selector: 'p' })).toBeInTheDocument();
     });
   });
 
