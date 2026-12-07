@@ -12,7 +12,7 @@ export const AuthProvider = ({ children }) => {
   // true mientras se valida con el backend la sesion guardada (evita redirigir al login al recargar con F5)
   const [cargandoSesion, setCargandoSesion] = useState(() => Boolean(localStorage.getItem('token')));
   const rol = usuario?.rol || null;
-  const cerrarSesion = useCallback(() => { tokens.borrar(); setToken(null); setUsuario(null); navigate('/login'); }, [navigate]);
+  const cerrarSesion = useCallback(() => { tokens.borrar(); localStorage.removeItem('carrito'); window.dispatchEvent(new Event('cartUpdated')); setToken(null); setUsuario(null); navigate('/login'); }, [navigate]);
   useEffect(() => {
     const h = () => { setToken(null); setUsuario(null); navigate('/login'); };
     window.addEventListener('authExpired', h);

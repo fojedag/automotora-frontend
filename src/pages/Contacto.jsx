@@ -64,6 +64,7 @@ const Contacto = () => {
             <input 
               type="text" 
               id="nombre" 
+              autoComplete="name"
               maxLength={100}
               value={nombre}
               onChange={(e) => setNombre(e.target.value)}
@@ -82,6 +83,7 @@ const Contacto = () => {
             <input 
               type="email" 
               id="email" 
+              autoComplete="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               style={{ borderColor: errores.email ? 'red' : '' }}

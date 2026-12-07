@@ -20,8 +20,8 @@ export default function Login() {
       <h2 className="text-center fw-bold mb-4">Iniciar Sesión</h2>
       {errAuth && <div className="alert alert-danger" role="alert">{errAuth}</div>}
       <form onSubmit={handleSubmit} noValidate>
-        <div className="campo"><label htmlFor="correo">Correo Electrónico</label><input id="correo" type="email" value={correo} onChange={(e) => setCorreo(e.target.value)} />{errores.correo && <span className="error-msg">{errores.correo}</span>}</div>
-        <div className="campo"><label htmlFor="password">Contraseña</label><input id="password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} />{errores.password && <span className="error-msg">{errores.password}</span>}</div>
+        <div className="campo"><label htmlFor="correo">Correo Electrónico</label><input id="correo" type="email" autoComplete="email" value={correo} onChange={(e) => setCorreo(e.target.value)} />{errores.correo && <span className="error-msg">{errores.correo}</span>}</div>
+        <div className="campo"><label htmlFor="password">Contraseña</label><input id="password" type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} />{errores.password && <span className="error-msg">{errores.password}</span>}</div>
         <button type="submit" className="btn-primario" disabled={cargando}>{cargando ? 'Ingresando...' : 'Ingresar'}</button>
       </form>
       <p className="text-center mt-3 mb-0">¿No tienes cuenta? <Link to="/registro">Regístrate aquí</Link></p>

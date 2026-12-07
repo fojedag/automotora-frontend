@@ -1,6 +1,7 @@
 import React from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import Header from './components/Header';
+import Footer from './components/Footer';
 import RutaProtegida from './components/RutaProtegida';
 import Home from './pages/Home'; import Categorias from './pages/Categorias'; import Ofertas from './pages/Ofertas';
 import Blogs from './pages/Blogs'; import DetalleBlog from './pages/DetalleBlog'; import Contacto from './pages/Contacto';
@@ -31,6 +32,7 @@ export default function App() {
         <Route path="/admin/perfil" element={<RutaProtegida roles={['ADMINISTRADOR']}><AdminPerfil /></RutaProtegida>} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
+      <Footer />
     </>
   );
 }
